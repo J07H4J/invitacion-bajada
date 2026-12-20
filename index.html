@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eee5d8">
+<title>Invitación | Familia Reymundo Herrera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbf8f2;--sand:#eee5d8;--taupe:#b69d7d;--gold:#c5a059;--ink:#665744;--muted:#927e65;--line:#d8c9b5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button,a{font:inherit}
+.page{max-width:680px;margin:auto;background:var(--paper);min-height:100vh;box-shadow:0 0 45px #6d5c4520}
+.hero{min-height:100svh;display:grid;place-items:center;padding:38px 18px 36px;background:linear-gradient(145deg,#f5efe6,#e8ddce);overflow:hidden}
+.envelope-wrap{width:min(100%,460px);text-align:center}
+.kicker{font:11px/1.6 Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:var(--muted)}
+.arch-kicker{width:min(114%,520px);max-width:96vw;height:auto;margin:0 0 -10px 50%;transform:translateX(-50%);display:block;overflow:visible;filter:drop-shadow(0 2px 4px rgba(107,87,51,0.22))}
+.arch-text{font-family:"Great Vibes","Brush Script MT","Apple Chancery",cursive;font-size:46px;font-weight:400;letter-spacing:.03em;fill:url(#goldGrad)}
+
+.envelope{position:relative;width:100%;max-width:440px;height:310px;margin:135px auto 26px;perspective:1400px;cursor:pointer;outline:none}
+/* Interior trasero del sobre abierto */
+.env-back{position:absolute;inset:0;background:linear-gradient(180deg,#b8a180 0%,#a9916f 100%);border-radius:6px;box-shadow:0 18px 38px rgba(93,74,50,0.26);z-index:1}
+/* Tarjeta / Carta que sale desde adentro */
+.letter{position:absolute;left:5%;right:5%;top:12px;height:275px;background:#fffdf9;border:1px solid #e5d9c8;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:16px 14px;transition:transform 1s cubic-bezier(.22,.61,.36,1) .42s,top 1s cubic-bezier(.22,.61,.36,1) .42s,height 1s ease .42s,box-shadow 1s ease .42s;z-index:2;text-align:center}
+.letter-photo{width:92%;height:146px;object-fit:cover;object-position:50% 42%;border-radius:6px;margin:10px auto 10px;border:1px solid #e2d5c3;box-shadow:0 4px 12px #6b57331f;display:block}
+.letter strong{font-size:21px;font-weight:normal;font-style:italic;margin:2px 0 6px;line-height:1.2}
+.letter small{font:10px Arial,sans-serif;letter-spacing:.16em;color:var(--muted)}
+
+/* Bolsillo frontal LIMPIO en V con florituras completas en las esquinas (sin recortar) */
+.env-pocket{position:absolute;inset:0;border-radius:0 0 6px 6px;overflow:hidden;background:linear-gradient(160deg,#d8c6aa 0%,#c7b190 55%,#baa17e 100%);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:3;box-shadow:inset 0 1px 0 rgba(255,255,255,0.35)}
+.env-pocket img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 68%;transform:scale(1.0);pointer-events:none}
+
+/* Tapa frontal completa con la imagen sobre.jpeg intacta */
+.env-cover{position:absolute;inset:0;border-radius:6px;overflow:hidden;z-index:4;background:#dfd2be;box-shadow:0 16px 34px rgba(93,74,50,0.24);transform-origin:top center;transition:transform .75s cubic-bezier(.4,0,.2,1),opacity .55s ease .25s}
+.env-cover img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transform:scale(1.0);pointer-events:none}
+
+/* Estado abierto: el sobre real se abre hacia arriba y la carta emerge limpia del bolsillo */
+.envelope.open .env-cover{transform:rotateX(95deg) scale(.96);opacity:0;pointer-events:none}
+.envelope.open .letter{top:0;transform:translateY(-132px);height:316px;box-shadow:0 14px 30px rgba(93,74,50,0.22);z-index:2}
+
+.open-btn,.btn{border:1px solid var(--taupe);background:var(--taupe);color:white;padding:13px 23px;border-radius:3px;letter-spacing:.06em;font:12px Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.open-btn{background:transparent;color:var(--ink)}
+.hint{font:11px Arial,sans-serif;color:var(--muted);margin-top:12px}
+.content{display:none}
+.content.visible{display:block;animation:fade .8s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+section{padding:54px 26px;text-align:center}
+section+section{border-top:1px solid #e9e0d4}
+.nino-wrap{margin:20px auto 24px;width:98%;max-width:620px;position:relative}
+.nino-img{width:100%;height:clamp(220px,42vw,310px);object-fit:cover;object-position:50% 34%;display:block;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(to right,transparent 0%,#000 18%,#000 82%,transparent 100%)}
+.abuelita-frame{width:236px;height:294px;margin:22px auto 28px;padding:7px;border-radius:50%;border:2px solid var(--gold);background:linear-gradient(135deg,#e6cfa0 0%,#b89046 50%,#e6cfa0 100%);box-shadow:0 18px 28px -6px rgba(93,74,50,0.42),0 6px 14px rgba(107,87,51,0.18),inset 0 0 0 2px #fbf8f2}
+.abuelita-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--paper)}
+.abuelita-img{width:100%;height:100%;object-fit:cover;object-position:56% 24%;display:block;-webkit-mask-image:radial-gradient(ellipse 86% 88% at 50% 50%,#000 68%,transparent 100%);mask-image:radial-gradient(ellipse 86% 88% at 50% 50%,#000 68%,transparent 100%)}
+.ornament{color:var(--taupe);font-size:24px;letter-spacing:.3em}
+h1,h2,h3,p{font-weight:normal}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.15;font-style:italic;margin:15px 0}
+h2{font-size:29px;font-style:italic;margin:12px 0 18px}
+h3{font-size:20px;font-style:italic;margin:12px 0}
+p{font-size:16px;line-height:1.8;max-width:540px;margin:12px auto}
+.date{font-size:19px;letter-spacing:.12em;margin-top:22px}
+.names{font-size:17px;line-height:2}
+.rule{width:65px;border:0;border-top:1px solid var(--taupe);margin:24px auto}
+.countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px 0}
+.countdown div{min-width:66px;padding:12px 8px;border:1px solid var(--line);background:#fffdf9}
+.countdown b{display:block;font-size:25px;font-weight:normal}
+.countdown span{font:9px Arial,sans-serif;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.schedule{max-width:490px;margin:24px auto 0;text-align:left}
+.item{display:grid;grid-template-columns:115px 1fr;gap:14px;padding:15px 0;border-bottom:1px solid #e9e0d4}
+.time{font:12px Arial,sans-serif;color:#927e65;line-height:1.6}
+.activity{font-size:16px;line-height:1.55}
+.activity small{display:block;font:12px/1.6 Arial,sans-serif;color:var(--muted);margin-top:3px}
+.address{font-size:15px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn.secondary{background:transparent;color:var(--ink)}
+.note{font:11px/1.7 Arial,sans-serif;color:var(--muted);max-width:470px;margin:18px auto 0}
+footer{padding:35px 20px;text-align:center;background:#eee5d8}
+footer p{font-size:21px;font-style:italic}
+.music-toggle{position:fixed;right:18px;bottom:18px;z-index:50;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:rgba(251,248,242,0.92);color:var(--ink);box-shadow:0 6px 18px rgba(93,74,50,0.22);display:none;align-items:center;justify-content:center;cursor:pointer;font-size:18px;backdrop-filter:blur(4px);transition:transform .2s ease,background .2s ease}
+.music-toggle.visible{display:flex}
+.music-toggle:hover{transform:scale(1.06);background:#fffdf9}
+.music-toggle.playing{border-color:var(--gold);background:var(--taupe);color:#fff}
+@media(max-width:480px){
+  .hero{padding:34px 14px 30px}
+  .arch-kicker{width:108%;max-width:96vw;margin-bottom:-8px}
+  .arch-text{font-size:42px}
+  .envelope{height:245px;margin:112px auto 22px}
+  .letter{height:230px;padding:13px 10px}
+  .letter-photo{width:92%;height:120px;margin:8px auto 8px}
+  .letter strong{font-size:18.5px}
+  .envelope.open .letter{transform:translateY(-108px);height:278px}
+  section{padding:44px 16px}
+  .item{grid-template-columns:100px 1fr;gap:8px}
+  .nino-wrap{width:100%;margin:16px auto 20px}
+  .nino-img{height:230px}
+  .abuelita-frame{width:210px;height:262px}
+  .music-toggle{right:14px;bottom:14px;width:42px;height:42px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<audio id="bgMusic" src="musica.mp3" loop preload="auto"></audio>
+<button class="music-toggle" id="musicBtn" type="button" aria-label="Pausar o reproducir música" title="Música">♪</button>
+
+<div class="page">
+<header class="hero" id="inicio">
+  <div class="envelope-wrap">
+    <svg class="arch-kicker" viewBox="0 0 540 135" aria-label="Una invitación especial">
+      <defs>
+        <path id="inviteArc" d="M 20,115 Q 270,8 520,115" />
+        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#9e7630" />
+          <stop offset="35%" stop-color="#d4af37" />
+          <stop offset="50%" stop-color="#f3d882" />
+          <stop offset="65%" stop-color="#c99a3a" />
+          <stop offset="100%" stop-color="#8c6422" />
+        </linearGradient>
+      </defs>
+      <text class="arch-text">
+        <textPath href="#inviteArc" startOffset="50%" text-anchor="middle">
+          Una invitación especial
+        </textPath>
+      </text>
+    </svg>
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir invitación">
+      <div class="env-back"></div>
+      <div class="letter">
+        <small>FAMILIA RAMOS PRIETO</small>
+        <img class="letter-photo" src="hijos.jpeg" alt="Familia Ramos Prieto">
+        <strong>Con alegría te invitamos</strong>
+        <small>23 · ENERO · 2027</small>
+      </div>
+      <div class="env-pocket">
+        <img src="sobre-abierto.jpeg" alt="Bolsillo del sobre abierto con florituras en relieve">
+      </div>
+      <div class="env-cover">
+        <img src="sobre.jpeg" alt="Sobre de invitación con florituras en relieve y sello RRR">
+      </div>
+    </div>
+    <button class="open-btn" id="openBtn">Abrir invitación <span>↗</span></button>
+    <div class="hint">Toca el sobre para descubrir los detalles</div>
+  </div>
+</header>
+
+<main class="content" id="invitation">
+<section>
+  <div class="ornament">✧　✧　✧</div>
+  <div class="kicker">Con especial alegría y cariño</div>
+  <h1>Bajada del Niño</h1>
+  <h3>Familia Reymundo Herrera</h3>
+  <div class="nino-wrap">
+    <img class="nino-img" src="niño.jpeg" alt="Niño Jesús">
+  </div>
+  <hr class="rule">
+  <p>Tenemos el honor de invitarle a usted y a su distinguida familia a participar de nuestra tradicional Bajada del Niño y del homenaje por el cumpleaños de</p>
+  <h2>Eusebia Herrera Rebata</h2>
+  <div class="abuelita-frame">
+    <div class="abuelita-inner">
+      <img class="abuelita-img" src="abuelita.jpeg" alt="Eusebia Herrera Rebata">
+    </div>
+  </div>
+  <p>Será una ocasión especial para compartir nuestras tradiciones, fortalecer los lazos de confraternidad y celebrar juntos en un ambiente de unión y alegría.</p>
+  <div class="date">SÁBADO · 23 DE ENERO · 2027</div>
+</section>
+
+<section>
+  <div class="kicker">Nuestros padrinos</div><h2>Con gratitud y afecto</h2>
+  <div class="names">Cinthya Daysi Ramos Prieto<br>Roger Aurelio Ramos Prieto<br>Cristopher Jesús Ramos Prieto</div>
+</section>
+
+<section>
+  <div class="kicker">Falta muy poco</div><h2>Cuenta regresiva</h2>
+  <div class="countdown" id="countdown">
+    <div><b id="days">—</b><span>Días</span></div>
+    <div><b id="hours">—</b><span>Horas</span></div>
+    <div><b id="minutes">—</b><span>Minutos</span></div>
+    <div><b id="seconds">—</b><span>Segundos</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Celebremos juntos</div><h2>Programa de actividades</h2>
+  <div class="schedule">
+    <div class="item"><div class="time">06:00 – 08:00 a. m.</div><div class="activity">Recepción y desayuno familiar<small>Jr. Manco Cápac N.º 282</small></div></div>
+    <div class="item"><div class="time">09:00 – 9:30 a. m.</div><div class="activity">Santa Misa<small>Cementerio General</small></div></div>
+    <div class="item"><div class="time">09:30 – 10:30 a. m.</div><div class="activity">Romería</div></div>
+    <div class="item"><div class="time">11:00 – 01:00 p. m.</div><div class="activity">Campeonato deportivo de confraternidad</div></div>
+    <div class="item"><div class="time">01:00 – 02:45 p. m.</div><div class="activity">Almuerzo general</div></div>
+    <div class="item"><div class="time">03:00 – 06:00 p. m.</div><div class="activity">Baile general y presentación de los músicos de la región</div></div>
+    <div class="item"><div class="time">06:00 – 06:30 p. m.</div><div class="activity">Entrega de niño a los nuevos padrinos 2027</div></div>
+    <div class="item"><div class="time">06:30 p. m.</div><div class="activity">Inicio de fin de fiesta</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Lugar de recepción</div><h2>Villa Magnolias</h2>
+  <p class="address">Jr. Las Magnolias N.º 342, Urb. San Fernando, distrito de El Tambo, Huancayo.</p>
+  <div class="actions">
+    <a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/6fX6ZvyzoJwwNShZ9">Ver ubicación en Maps</a>
+  </div>
+</section>
+
+<section>
+  <div class="ornament">✧</div><h2>Será un honor contar con su presencia</h2>
+  <p>Agradecemos de antemano su compañía en esta fecha tan significativa para nuestra familia.</p>
+  <div class="actions">
+    <a class="btn" id="rsvp" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?phone=51954439577&text=_%C2%A1Hola%21%20Qu%C3%A9%20emoci%C3%B3n%20la%20invitaci%C3%B3n%2C%20cuenta%20con%20nuestra%20asistencia%20para%20celebrar%20a%20lo%20grande%20ese%2023%20de%20enero.%20%C2%A1Nos%20vemos%20all%C3%A1%21_%20%F0%9F%99%8C%E2%9C%A8">Confirmar por WhatsApp</a>
+  </div>
+</section>
+<footer><div class="ornament">✧　✧　✧</div><p>Con cariño, familia Reymundo Herrera</p><div class="kicker">23 · 01 · 2027</div></footer>
+</main>
+</div>
+<script>
+const envelope=document.getElementById('envelope');
+const openBtn=document.getElementById('openBtn');
+const bgMusic=document.getElementById('bgMusic');
+const musicBtn=document.getElementById('musicBtn');
+let opened=false;
+
+function updateMusicBtn(){
+  if(bgMusic.paused){
+    musicBtn.classList.remove('playing');
+    musicBtn.textContent='♪';
+    musicBtn.setAttribute('aria-label','Reproducir música');
+  }else{
+    musicBtn.classList.add('playing');
+    musicBtn.textContent='⏸';
+    musicBtn.setAttribute('aria-label','Pausar música');
+  }
+}
+
+function playMusic(){
+  bgMusic.play().then(updateMusicBtn).catch(updateMusicBtn);
+}
+
+function openInvite(){
+  if(opened)return;
+  opened=true;
+  envelope.classList.add('open');
+  openBtn.textContent='Invitación abierta ✓';
+  musicBtn.classList.add('visible');
+  playMusic();
+  setTimeout(()=>{
+    document.getElementById('invitation').classList.add('visible');
+    document.getElementById('invitation').scrollIntoView({behavior:'smooth'});
+  },1650);
+}
+
+envelope.addEventListener('click',openInvite);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite();}});
+openBtn.addEventListener('click',openInvite);
+musicBtn.addEventListener('click',()=>{
+  if(bgMusic.paused){playMusic();}
+  else{bgMusic.pause();updateMusicBtn();}
+});
+
+const target=new Date('2027-01-23T06:00:00-05:00').getTime();
+function tick(){
+ let diff=Math.max(0,target-Date.now());
+ const vals=[Math.floor(diff/86400000),Math.floor(diff%86400000/3600000),Math.floor(diff%3600000/60000),Math.floor(diff%60000/1000)];
+ ['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
